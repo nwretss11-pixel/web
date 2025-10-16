@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Bahasa Inggris Dasar</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif}
+  body{background:#f2f7fb;color:#222;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;background:#0078d7;color:#fff;text-align:center;padding:15px;font-size:20px;font-weight:600}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;background:#e7f1fb;padding:10px;gap:8px}
+  nav button{background:#0078d7;color:white;border:none;padding:8px 14px;border-radius:8px;font-size:15px;cursor:pointer;transition:.2s}
+  nav button:hover{background:#005fa3}
+  main{width:95%;max-width:800px;margin-top:10px;background:#fff;padding:15px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+  h2{margin-bottom:10px;color:#0078d7}
+  .materi img{width:120px;height:120px;object-fit:contain;margin:10px}
+  .materi-grid{display:flex;flex-wrap:wrap;justify-content:center;text-align:center}
+  .materi-item{margin:10px;background:#f9f9f9;border-radius:10px;padding:10px;width:140px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+  .quiz{margin-top:15px}
+  .question{margin-bottom:8px;font-weight:600}
+  .options button{display:block;width:100%;margin:6px 0;padding:10px;border:none;border-radius:6px;background:#e5eefb;cursor:pointer;transition:.2s}
+  .options button:hover{background:#cfe1fb}
+  .correct{background:#a8e6a3 !important}
+  .wrong{background:#fca3a3 !important}
+  #result{margin-top:10px;font-weight:bold;color:#0078d7}
+  footer{margin-top:auto;padding:10px;text-align:center;font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<header>🌎 Belajar Bahasa Inggris Dasar</header>
+
+<nav>
+  <button onclick="showSection('home')">Beranda</button>
+  <button onclick="showSection('alphabet')">Alphabet</button>
+  <button onclick="showSection('numbers')">Angka</button>
+  <button onclick="showSection('colors')">Warna</button>
+  <button onclick="showSection('animals')">Hewan</button>
+  <button onclick="showSection('fruits')">Buah</button>
+  <button onclick="showSection('quiz')">Kuis</button>
+</nav>
+
+<main id="content">
+  <!-- konten dinamis -->
+</main>
+
+<footer>© 2025 Belajar Inggris Dasar | Dibuat dengan HTML, CSS, dan JavaScript</footer>
+
+<script>
+const content = document.getElementById('content');
+
+// Fungsi untuk menampilkan halaman
+function showSection(section){
+  if(section==='home'){
+    content.innerHTML = `
+      <h2>Selamat Datang!</h2>
+      <p>Website ini membantu kamu belajar Bahasa Inggris dasar dengan mudah dan menyenangkan! 🌟</p>
+      <p>Gunakan menu di atas untuk memilih materi belajar: huruf, angka, warna, hewan, dan buah-buahan.</p>
+      <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" width="160" style="margin-top:10px">
+    `;
+  }
+  else if(section==='alphabet'){
+    content.innerHTML = `
+      <h2>Alphabet (Huruf)</h2>
+      <div class="materi-grid">
+        ${"A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z".split(',').map(l=>`
+          <div class="materi-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/2950/2950779.png">
+            <div><b>${l}</b> - ${l.toLowerCase()}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  else if(section==='numbers'){
+    content.innerHTML = `
+      <h2>Numbers (Angka)</h2>
+      <div class="materi-grid">
+        ${[1,2,3,4,5,6,7,8,9,10].map(n=>`
+          <div class="materi-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/951/951288.png">
+            <div><b>${n}</b> - ${["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][n-1]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  else if(section==='colors'){
+    const colors = [
+      ["Red","#ff4d4d"],["Blue","#4d79ff"],["Green","#44c767"],
+      ["Yellow","#fdd835"],["Black","#000"],["White","#fff"]
+    ];
+    content.innerHTML = `
+      <h2>Colors (Warna)</h2>
+      <div class="materi-grid">
+        ${colors.map(c=>`
+          <div class="materi-item" style="background:${c[1]}20;">
+            <div style="width:60px;height:60px;margin:auto;background:${c[1]};border-radius:8px;border:1px solid #ccc"></div>
+            <div><b>${c[0]}</b></div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  else if(section==='animals'){
+    const animals = [
+      ["Cat","Kucing","https://cdn-icons-png.flaticon.com/512/616/616408.png"],
+      ["Dog","Anjing","https://cdn-icons-png.flaticon.com/512/616/6164082.png"],
+      ["Bird","Burung","https://cdn-icons-png.flaticon.com/512/616/6164086.png"],
+      ["Fish","Ikan","https://cdn-icons-png.flaticon.com/512/616/6164081.png"]
+    ];
+    content.innerHTML = `
+      <h2>Animals (Hewan)</h2>
+      <div class="materi-grid">
+        ${animals.map(a=>`
+          <div class="materi-item">
+            <img src="${a[2]}"><div><b>${a[0]}</b><br>${a[1]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  else if(section==='fruits'){
+    const fruits = [
+      ["Apple","Apel","https://cdn-icons-png.flaticon.com/512/415/415733.png"],
+      ["Banana","Pisang","https://cdn-icons-png.flaticon.com/512/415/4157337.png"],
+      ["Orange","Jeruk","https://cdn-icons-png.flaticon.com/512/415/4157339.png"],
+      ["Grapes","Anggur","https://cdn-icons-png.flaticon.com/512/415/4157342.png"]
+    ];
+    content.innerHTML = `
+      <h2>Fruits (Buah)</h2>
+      <div class="materi-grid">
+        ${fruits.map(f=>`
+          <div class="materi-item">
+            <img src="${f[2]}"><div><b>${f[0]}</b><br>${f[1]}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  else if(section==='quiz'){
+    loadQuiz();
+  }
+}
+
+// Soal kuis
+const questions = [
+  {q:"Apa bahasa Inggris dari 'Merah'?", opts:["Red","Green","Blue"], correct:"Red"},
+  {q:"Apa bahasa Inggris dari 'Apel'?", opts:["Orange","Banana","Apple"], correct:"Apple"},
+  {q:"Apa bahasa Inggris dari 'Anjing'?", opts:["Cat","Dog","Fish"], correct:"Dog"},
+  {q:"Apa arti kata 'Bird'?", opts:["Burung","Kucing","Ikan"], correct:"Burung"},
+  {q:"Angka 'Tujuh' dalam Bahasa Inggris adalah?", opts:["Five","Seven","Nine"], correct:"Seven"}
+];
+
+function loadQuiz(){
+  let current = 0, score = 0;
+  renderQuestion();
+
+  function renderQuestion(){
+    if(current >= questions.length){
+      content.innerHTML = `<h2>Kuis Selesai!</h2><p>Skor kamu: <b>${score}</b> / ${questions.length}</p>
+        <button onclick="showSection('quiz')">Ulangi</button>`;
+      return;
+    }
+    const q = questions[current];
+    content.innerHTML = `
+      <h2>Kuis Bahasa Inggris</h2>
+      <div class="quiz">
+        <div class="question">${current+1}. ${q.q}</div>
+        <div class="options">
+          ${q.opts.map(o=>`<button>${o}</button>`).join('')}
+        </div>
+        <div id="result"></div>
+      </div>
+    `;
+    document.querySelectorAll('.options button').forEach(btn=>{
+      btn.onclick = ()=>{
+        if(btn.textContent === q.correct){
+          btn.classList.add('correct');
+          score++;
+          document.getElementById('result').textContent="✅ Benar!";
+        }else{
+          btn.classList.add('wrong');
+          document.getElementById('result').textContent="❌ Salah. Jawaban: "+q.correct;
+        }
+        document.querySelectorAll('.options button').forEach(b=>b.disabled=true);
+        setTimeout(()=>{current++;renderQuestion();},1000);
+      };
+    });
+  }
+}
+
+// tampilkan beranda awal
+showSection('home');
+</script>
+</body>
+</html>
